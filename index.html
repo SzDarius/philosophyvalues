@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>philosophyvalues</title>
+  <style>
+@media (max-width: 600px) {
+
+  .app {
+    padding: 20px 12px;
+  }
+
+  .question-text {
+    padding: 20px 16px;
+    font-size: 1.15rem;
+    min-height: 90px;
+  }
+
+  .answers {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+
+  .topbar {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+
+}
+    :root{
+      --bg1:#18181b;
+      --bg2:#18181b;
+      --panel:#27272a;
+      --panel2:#27272a;
+      --line:rgba(255,255,255,.06);
+      --text:#f4f4f5;
+      --muted:#a1a1aa;
+      --soft:#d4d4d8;
+      --accent:#d4d4d8;
+      --accent2:#71717a;
+      --agree1:#3c5d49;
+      --agree2:#2f4a3a;
+      --neutral1:#807a71;
+      --neutral2:#6c665e;
+      --dis1:#613f3f;
+      --dis2:#4b2f2f;
+      --shadow:0 10px 40px rgba(0,0,0,.4);
+      --radius:28px;
+      --radius-sm:14px;
+      --transition:all .4s cubic-bezier(.23,1,.32,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      padding:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:var(--bg1);
+      color:var(--text);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    h1,h2,h3,h4{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-weight:700;
+      letter-spacing:-.02em;
+    }
+    p{margin:0}
+    .app{
+      width:100%;
+      max-width:1200px;
+      min-height:100vh;
+      margin:0 auto;
+      padding:60px 24px;
+    }
+    .card{
+      background:transparent;
+      border:none;
+      box-shadow:none;
+      overflow:visible;
+      backdrop-filter:none;
+    }
+    .screen{
+      padding:0;
+      animation:fade .28s ease;
+    }
+    @keyframes fade{
+      from{opacity:0;transform:translateY(6px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color:var(--muted);
+      font-size:.95rem;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:.95rem;
+      color:var(--soft);
+      font-weight:700;
+      letter-spacing:-.01em;
+      text-transform:none;
+    }
+    .brand-dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--accent2);
+      box-shadow:none;
+      opacity:.9;
+    }
+    .progress-wrap{
+      height:8px;
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+      margin:10px 0 26px;
+    }
+    .progress-bar{
+      height:100%;
+      background:var(--soft);
+      width:0;
+      transition:width .25s ease;
+      border-radius:999px;
+    }
+    .intro{display:grid;gap:18px}
+    .intro h1{
+      font-size:clamp(2.4rem,5vw,3.2rem);
+      line-height:1.05;
+      color:var(--accent);
+      text-align:center;
+      margin-bottom:6px;
+    }
+    .intro p{
+      color:var(--muted);
+      line-height:1.7;
+      max-width:74ch;
+      margin:0 auto;
+      text-align:center;
+    }
+    .meta-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:14px;
+      margin-top:8px;
+    }
+    .meta-box,.panel,.hero,.value-row,.match,#question-shell{
+      background:var(--panel);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .meta-box{
+      border-radius:var(--radius-sm);
+      padding:16px;
+    }
+    .meta-box span{
+      display:block;color:var(--muted);font-size:.85rem;margin-bottom:6px
+    }
+    .question-text{
+      font-size:1.4rem;
+      font-weight:500;
+      line-height:1.5;
+      min-height:140px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      margin-bottom:20px;
+      background:var(--panel);
+      padding:35px 50px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      max-width:800px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .answers{
+      display:grid;
+      gap:12px;
+      width:100%;
+      max-width:480px;
+      margin:20px auto 0;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.1);
+      color:var(--text);
+      padding:16px 24px;
+      border-radius:var(--radius-sm);
+      cursor:pointer;
+      font-size:1.05rem;
+      line-height:1.2;
+      text-align:center;
+      width:100%;
+      font-weight:700;
+      transition:var(--transition);
+      box-shadow:none;
+    }
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 5px 15px rgba(255,255,255,.08);
+      filter:none;
+      border-color:rgba(255,255,255,.18);
+    }
+    .btn:active{transform:translateY(0)}
+    .btn-primary{
+      background:var(--panel);
+      color:var(--text);
+    }
+    .btn-secondary{
+      background:var(--panel);
+      color:var(--text);
+    }
+.btn {
+  background: #27272a; /* same as your panels */
+  color: #f4f4f5;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.2s ease;
+}
+
+/* subtle hover */
+.btn:hover {
+  background: #2f2f34; /* slightly lighter */
+  color: #fafafa;
+  border-color: rgba(255,255,255,0.15);
+}
+    .bottom-nav{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      margin-top:22px;
+      flex-wrap:wrap;
+    }
+    .bottom-nav .btn{
+      width:auto;
+      min-width:220px;
+      max-width:400px;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:.9rem;
+      margin-top:10px;
+      text-align:center;
+    }
+    .hidden{display:none!important}
+    .results{display:grid;gap:22px}
+    .hero{
+      padding:24px;
+      border-radius:var(--radius);
+    }
+    .hero h2{
+      font-size:clamp(1.9rem,4vw,2.6rem);
+      margin-bottom:10px;
+      color:var(--accent);
+    }
+    .hero p{color:var(--muted);line-height:1.7}
+    .grid-2{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px
+    }
+    .panel{
+      border-radius:var(--radius);
+      padding:22px;
+    }
+    .panel h3{
+      font-size:1.7rem;
+      margin-bottom:16px;
+      color:var(--accent);
+    }
+    .values-list{display:grid;gap:10px}
+    .value-row{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+      align-items:center;
+      padding:12px 14px;
+      border-radius:var(--radius-sm);
+    }
+    .value-row small{display:block;color:var(--muted);margin-top:4px}
+    .axis-list{display:grid;gap:14px}
+    .axis-item{display:grid;gap:7px}
+    .axis-top{
+      display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap
+    }
+    .axis-top .name{font-weight:700}
+    .axis-top .lean{color:var(--muted);font-size:.95rem}
+    .axis-bar{
+      position:relative;
+      height:18px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.08);
+      overflow:hidden
+    }
+    .axis-center{
+      position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18)
+    }
+    .axis-fill{
+      position:absolute;top:2px;bottom:2px;border-radius:999px;
+      background:#9b94b5;
+      width:0
+    }
+    .match-list{display:grid;gap:12px}
+    .match{
+      border-radius:var(--radius-sm);
+      padding:16px;
+    }
+    .match-top{
+      display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;
+      margin-bottom:6px
+    }
+    .match-name{font-weight:700}
+    .match-pct{color:var(--soft)}
+    .match p{color:var(--muted);line-height:1.6}
+    .compass-wrap{display:grid;gap:14px}
+    .compass{
+      position:relative;width:100%;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+        var(--panel);
+      background-size:25% 25%,25% 25%,auto;
+      box-shadow:var(--shadow);
+    }
+    .axis-line-h,.axis-line-v{position:absolute;background:rgba(255,255,255,.16)}
+    .axis-line-h{left:0;right:0;top:50%;height:1px}
+    .axis-line-v{top:0;bottom:0;left:50%;width:1px}
+    .axis-label{
+      position:absolute;
+      font-size:.84rem;
+      color:var(--text);
+      background:#171717;
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.05)
+    }
+    .label-top{top:10px;left:50%;transform:translateX(-50%)}
+    .label-bottom{bottom:10px;left:50%;transform:translateX(-50%)}
+    .label-left{left:10px;top:50%;transform:translateY(-50%)}
+    .label-right{right:10px;top:50%;transform:translateY(-50%)}
+    .dot{
+      position:absolute;width:18px;height:18px;border-radius:50%;
+      background:#d9c28f;
+      box-shadow:0 0 18px rgba(217,194,143,.45);
+      border:2px solid rgba(0,0,0,.35);
+      transform:translate(-50%,-50%)
+    }
+    .compass-coords{color:var(--muted);line-height:1.7}
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+      padding-top:4px
+    }
+    .subtle{color:var(--muted)}
+    @media (max-width: 800px){
+      body{padding:0}
+      .app{padding:34px 14px}
+      .screen{padding:0}
+      .grid-2{grid-template-columns:1fr}
+      .question-text{
+        min-height:120px;
+        padding:28px 22px;
+        font-size:1.2rem;
+      }
+      .panel h3{font-size:1.35rem}
+      .bottom-nav .btn{
+        width:100%;
+        min-width:0;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div id="app" class="screen"></div>
+    </div>
+  </div>
+
+  <script>
+    const axes = [
+      { key: "freewill", left: "Determinism", right: "Free Will" },
+      { key: "knowledge", left: "Rationalism", right: "Empiricism" },
+      { key: "reality", left: "Materialism", right: "Idealism" },
+      { key: "meaning", left: "Nihilism", right: "Meaning" },
+      { key: "morality", left: "Objectivism", right: "Relativism" },
+      { key: "self", left: "Collective Self", right: "Individual Self" },
+      { key: "certainty", left: "Skepticism", right: "Certainty" },
+      { key: "ethics", left: "Stoicism", right: "Hedonism" },
+      { key: "purpose", left: "Tradition", right: "Existentialism" },
+      { key: "order", left: "Order", right: "Chaos" },
+      { key: "mind", left: "Logic", right: "Emotion" },
+      { key: "outlook", left: "Pessimism", right: "Optimism" }
+    ];
+
+    const axisDescriptions = {
+      freewill: "How much you see human choice as real rather than fully caused.",
+      knowledge: "Whether knowledge comes more from reason or from experience.",
+      reality: "Whether reality is mainly physical or deeply shaped by mind and ideas.",
+      meaning: "Whether life lacks inherent meaning or carries real meaning.",
+      morality: "Whether ethics are universal or depend on context and culture.",
+      self: "Whether identity begins in the group or in the individual person.",
+      certainty: "Whether doubt is wiser than strong confidence in truth.",
+      ethics: "Whether the good life is self-mastery or the pursuit of pleasure.",
+      purpose: "Whether purpose is inherited or self-created.",
+      order: "Whether structure is preferable to unpredictability.",
+      mind: "Whether reason or feeling should lead decisions.",
+      outlook: "Whether existence should be viewed more darkly or hopefully."
+    };
+
+    const questions = [
+      { t: "Most human choices are shaped by causes we do not control.", a:"freewill", dir:-1 },
+      { t: "People could have truly chosen differently in the exact same situation.", a:"freewill", dir:1 },
+      { t: "Freedom is real even when science explains behavior.", a:"freewill", dir:1 },
+      { t: "A person's character is mostly formed before they can choose for themselves.", a:"freewill", dir:-1 },
+
+      { t: "Thinking carefully can reveal truths even before experience does.", a:"knowledge", dir:-1 },
+      { t: "We learn what is real mainly by seeing and testing.", a:"knowledge", dir:1 },
+      { t: "Pure logic can reach truths that experience alone cannot.", a:"knowledge", dir:-1 },
+      { t: "Without experience, reason has little to work with.", a:"knowledge", dir:1 },
+
+      { t: "Only physical things are fully real.", a:"reality", dir:-1 },
+      { t: "Ideas and consciousness are more basic than matter.", a:"reality", dir:1 },
+      { t: "Mind is probably just a product of the brain.", a:"reality", dir:-1 },
+      { t: "Reality cannot be explained by matter alone.", a:"reality", dir:1 },
+
+      { t: "Life has no built-in meaning.", a:"meaning", dir:-1 },
+      { t: "Human life has real meaning beyond personal opinion.", a:"meaning", dir:1 },
+      { t: "Meaning is something we find, not just invent.", a:"meaning", dir:1 },
+      { t: "In the end, the universe is indifferent to human purpose.", a:"meaning", dir:-1 },
+
+      { t: "Some actions are wrong no matter the culture.", a:"morality", dir:-1 },
+      { t: "What is moral depends heavily on time and place.", a:"morality", dir:1 },
+      { t: "There are ethical truths that people can discover.", a:"morality", dir:-1 },
+      { t: "Moral rules should change with perspective and context.", a:"morality", dir:1 },
+
+      { t: "A person is defined mainly by the communities they belong to.", a:"self", dir:-1 },
+      { t: "Personal identity matters more than group identity.", a:"self", dir:1 },
+      { t: "The self should not be separated from family, people, or tradition.", a:"self", dir:-1 },
+      { t: "Each person should shape their own identity first.", a:"self", dir:1 },
+
+      { t: "It is usually wiser to doubt than to claim certainty.", a:"certainty", dir:-1 },
+      { t: "Some truths can be known with strong confidence.", a:"certainty", dir:1 },
+      { t: "Questioning everything is healthier than settling too quickly.", a:"certainty", dir:-1 },
+      { t: "Human reason can reach dependable truth.", a:"certainty", dir:1 },
+
+      { t: "Self-control is more important than pleasure.", a:"ethics", dir:-1 },
+      { t: "Pleasure is a central part of a good life.", a:"ethics", dir:1 },
+      { t: "Peace comes more from discipline than enjoyment.", a:"ethics", dir:-1 },
+      { t: "Avoiding pain and seeking joy are natural guides to life.", a:"ethics", dir:1 },
+
+      { t: "People should live by roles and duties handed down over time.", a:"purpose", dir:-1 },
+      { t: "Each person must create their own purpose.", a:"purpose", dir:1 },
+      { t: "Inherited meaning is more stable than self-made meaning.", a:"purpose", dir:-1 },
+      { t: "A meaningful life is one you define for yourself.", a:"purpose", dir:1 },
+
+      { t: "Order is usually better than unpredictability.", a:"order", dir:-1 },
+      { t: "Some disorder is necessary for real creativity.", a:"order", dir:1 },
+      { t: "Stable structure is the basis of a good life.", a:"order", dir:-1 },
+      { t: "Too much order makes life less alive.", a:"order", dir:1 },
+
+      { t: "Reason should guide important decisions.", a:"mind", dir:-1 },
+      { t: "Feelings often reveal truths logic misses.", a:"mind", dir:1 },
+      { t: "Emotions are too unstable to trust very much.", a:"mind", dir:-1 },
+      { t: "A life without strong feeling is incomplete.", a:"mind", dir:1 },
+
+      { t: "Human life is more tragic than hopeful.", a:"outlook", dir:-1 },
+      { t: "There is more reason for hope than despair.", a:"outlook", dir:1 },
+      { t: "Suffering is closer to the truth of life than happiness is.", a:"outlook", dir:-1 },
+      { t: "Despite everything, existence is worth affirming.", a:"outlook", dir:1 }
+    ];
+
+    const ideologies = [
+      {
+        name: "Stoic Rationalist",
+        values: { freewill:-0.1, knowledge:-0.8, reality:-0.4, meaning:0.4, morality:-0.8, self:0.2, certainty:0.3, ethics:-0.95, purpose:-0.4, order:-0.7, mind:-0.95, outlook:0.15 },
+        description: "Disciplined, reason-led, and morally serious. You value self-mastery, stable truth, and calm judgment."
+      },
+      {
+        name: "Existential Humanist",
+        values: { freewill:0.9, knowledge:0.2, reality:0.1, meaning:0.35, morality:0.25, self:0.65, certainty:-0.25, ethics:0.05, purpose:0.95, order:0.15, mind:0.2, outlook:0.3 },
+        description: "You believe people must create meaning through lived choice, responsibility, and authenticity."
+      },
+      {
+        name: "Empirical Skeptic",
+        values: { freewill:-0.1, knowledge:0.95, reality:-0.55, meaning:-0.05, morality:0.15, self:0.15, certainty:-0.95, ethics:-0.1, purpose:0.05, order:-0.1, mind:-0.45, outlook:-0.05 },
+        description: "Careful, questioning, and evidence-driven. You resist certainty and prefer tested beliefs over grand claims."
+      },
+      {
+        name: "Idealist Mystic",
+        values: { freewill:0.2, knowledge:-0.35, reality:0.95, meaning:0.95, morality:-0.2, self:-0.1, certainty:0.2, ethics:-0.1, purpose:0.15, order:0.05, mind:0.55, outlook:0.75 },
+        description: "You see reality as richer than matter and believe life carries deep purpose, symbolism, or spiritual depth."
+      },
+      {
+        name: "Nihilistic Materialist",
+        values: { freewill:-0.65, knowledge:0.4, reality:-0.98, meaning:-0.98, morality:0.35, self:0.35, certainty:-0.2, ethics:0.2, purpose:0.5, order:0.1, mind:-0.2, outlook:-0.9 },
+        description: "You lean toward a stark view of existence: physical reality is primary, and meaning is not given from above."
+      },
+      {
+        name: "Classical Rationalist",
+        values: { freewill:0.15, knowledge:-0.95, reality:0.25, meaning:0.45, morality:-0.7, self:0.1, certainty:0.82, ethics:-0.45, purpose:-0.15, order:-0.3, mind:-0.92, outlook:0.1 },
+        description: "You trust reason deeply and think truth can be approached through clear thought, structure, and principle."
+      },
+      {
+        name: "Absurdist",
+        values: { freewill:0.5, knowledge:0.1, reality:-0.1, meaning:-0.5, morality:0.3, self:0.4, certainty:-0.55, ethics:0.15, purpose:0.9, order:0.45, mind:0.15, outlook:0.2 },
+        description: "You see the universe as indifferent, yet still answer it with personal rebellion, style, and lived meaning."
+      },
+      {
+        name: "Romantic Subjectivist",
+        values: { freewill:0.6, knowledge:0.25, reality:0.45, meaning:0.55, morality:0.55, self:0.7, certainty:-0.15, ethics:0.5, purpose:0.65, order:0.65, mind:0.95, outlook:0.35 },
+        description: "Feeling, expression, and inner experience matter most. You trust what is deeply lived more than what is coldly proven."
+      },
+      {
+        name: "Traditional Moralist",
+        values: { freewill:0.05, knowledge:-0.2, reality:0.15, meaning:0.8, morality:-0.98, self:-0.35, certainty:0.65, ethics:-0.7, purpose:-0.95, order:-0.8, mind:-0.3, outlook:0.25 },
+        description: "You believe enduring truths, stable duties, and inherited meaning give life moral clarity and structure."
+      },
+      {
+        name: "Pragmatic Humanist",
+        values: { freewill:0.45, knowledge:0.55, reality:-0.15, meaning:0.4, morality:0.1, self:0.45, certainty:-0.15, ethics:0.05, purpose:0.45, order:-0.05, mind:-0.1, outlook:0.55 },
+        description: "Balanced and practical. You care less for absolute systems and more for ideas that help human beings live well."
+      },
+      {
+        name: "Determinist Realist",
+        values: { freewill:-0.98, knowledge:0.35, reality:-0.65, meaning:-0.2, morality:-0.1, self:-0.1, certainty:0.2, ethics:-0.15, purpose:-0.1, order:-0.25, mind:-0.55, outlook:-0.2 },
+        description: "You think the world runs through causes and constraints, and that realism matters more than comforting beliefs."
+      },
+      {
+        name: "Epicurean Naturalist",
+        values: { freewill:0.25, knowledge:0.5, reality:-0.55, meaning:0.1, morality:0.2, self:0.5, certainty:-0.2, ethics:0.88, purpose:0.35, order:0.25, mind:0.2, outlook:0.45 },
+        description: "You value peace, pleasure, and earthly life, while staying grounded in natural rather than supernatural explanations."
+      }
+    ];
+
+    const answerMap = [
+      { label: "Strongly agree", value: 1, className: "btn-agree-strong" },
+      { label: "Slightly agree", value: 0.5, className: "btn-agree" },
+      { label: "Neutral / unsure", value: 0, className: "btn-neutral" },
+      { label: "Slightly disagree", value: -0.5, className: "btn-disagree" },
+      { label: "Strongly disagree", value: -1, className: "btn-disagree-strong" }
+    ];
+
+    const state = {
+      index: 0,
+      answers: Array(questions.length).fill(null)
+    };
+
+    const app = document.getElementById("app");
+
+    function render() {
+      if (state.index === -1) return renderIntro();
+      if (state.index >= questions.length) return renderResults();
+      renderQuestion();
+    }
+
+    function progressPct() {
+      const answered = state.answers.filter(v => v !== null).length;
+      return Math.round((answered / questions.length) * 100);
+    }
+
+    function topBar(extraRight = "") {
+      return `
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span>philosophyvalues</div>
+          <div>${extraRight}</div>
+        </div>
+      `;
+    }
+
+    function renderIntro() {
+      app.innerHTML = `
+        ${topBar("Standalone HTML")}
+        <div class="intro">
+          <h1>Find the philosophical thinking most similar to your own.</h1>
+          <p>
+            This test compares your answers with several broad philosophical styles and shows your
+            <strong>top 10 closest matches</strong>, each with a percentage, along with your values across
+            12 axes. The questions are written in simple language and shown one at a time.
+          </p>
+          <div class="meta-grid">
+          </div>
+          <div style="display:grid;gap:12px;margin-top:8px">
+            <button class="btn btn-primary" onclick="startTest()">Begin</button>
+            <button class="btn btn-secondary" onclick="shuffleQuestions()">Shuffle question order</button>
+          </div>
+          <div class="hint">Answer scale: strongly agree, slightly agree, neutral / unsure, slightly disagree, strongly disagree.</div>
+        </div>
+      `;
+    }
+
+    function renderQuestion() {
+      const q = questions[state.index];
+      const answered = state.answers.filter(v => v !== null).length;
+      app.innerHTML = `
+        ${topBar(`Question ${state.index + 1} / ${questions.length}`)}
+        <div class="progress-wrap"><div class="progress-bar" style="width:${(state.index / questions.length) * 100}%"></div></div>
+          <div>${answered} answered</div>
+        </div>
+        <div class="question-text">${q.t}</div>
+        <div class="answers">
+          ${answerMap.map((a, i) => `<button class="btn ${a.className}" onclick="answer(${a.value})">${i+1}. ${a.label}</button>`).join("")}
+        </div>
+        <div class="bottom-nav">
+          <button class="btn btn-secondary" ${state.index === 0 ? "disabled style='opacity:.45;cursor:not-allowed'" : ""} onclick="goBack()">Back</button>
+          <button class="btn btn-secondary" onclick="skipNeutral()">Skip as neutral</button>
+        </div>
+        <div class="hint">Keyboard: press 1, 2, 3, 4, or 5. Backspace goes back.</div>
+      `;
+    }
+
+    function computeAxisScores() {
+      const sums = {};
+      const counts = {};
+      axes.forEach(ax => { sums[ax.key] = 0; counts[ax.key] = 0; });
+
+      questions.forEach((q, i) => {
+        const ans = state.answers[i];
+        if (ans === null) return;
+        sums[q.a] += ans * q.dir;
+        counts[q.a] += 1;
+      });
+
+      const raw = {};
+      const normalized01 = {};
+      axes.forEach(ax => {
+        raw[ax.key] = counts[ax.key] ? sums[ax.key] / counts[ax.key] : 0; // -1..1
+        normalized01[ax.key] = (raw[ax.key] + 1) / 2;
+      });
+
+      return { raw, normalized01 };
+    }
+
+    function ideologyMatches(rawScores) {
+      const maxDist = Math.sqrt(axes.length * Math.pow(2, 2)); // max distance in [-1,1] space
+      const matches = ideologies.map(ideo => {
+        let sumSq = 0;
+        axes.forEach(ax => {
+          const d = rawScores[ax.key] - ideo.values[ax.key];
+          sumSq += d * d;
+        });
+        const distance = Math.sqrt(sumSq);
+        const pct = Math.max(0, Math.round((1 - (distance / maxDist)) * 100));
+        return { ...ideo, distance, pct };
+      }).sort((a,b) => a.distance - b.distance);
+      return matches.slice(0, 10);
+    }
+
+    function renderResults() {
+      const { raw, normalized01 } = computeAxisScores();
+      const matches = ideologyMatches(raw);
+      const best = matches[0];
+
+      const x = raw.reality;   // left materialism, right idealism
+      const y = raw.freewill; // top determinism, bottom free will
+      const dotLeft = ((x + 1) / 2) * 100;
+      const dotTop = ((y + 1) / 2) * 100;
+
+      app.innerHTML = `
+        ${topBar("Results")}
+        <div class="results">
+          <div class="hero">
+            <h2>Your closest philosophical thinking: ${best.name}</h2>
+            <p>${best.description}</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Metaphysical Compass</h3>
+              <div class="compass-wrap">
+                <div class="compass">
+                  <div class="axis-line-h"></div>
+                  <div class="axis-line-v"></div>
+                  <div class="axis-label label-top">Determinism</div>
+                  <div class="axis-label label-bottom">Free Will</div>
+                  <div class="axis-label label-left">Materialism</div>
+                  <div class="axis-label label-right">Idealism</div>
+                  <div class="dot" style="left:${dotLeft}%;top:${dotTop}%"></div>
+                </div>
+                <div class="compass-coords">
+                  Reality axis: <strong>${x.toFixed(2)}</strong> (${x < 0 ? "Materialism" : "Idealism"})<br>
+                  Freedom axis: <strong>${raw.freewill.toFixed(2)}</strong> (${raw.freewill < 0 ? "Determinism" : "Free Will"})
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Your Values</h3>
+              <div class="values-list">
+                ${axes.map(ax => `
+                  <div class="value-row">
+                    <div>
+                      <strong>${ax.left} ↔ ${ax.right}</strong>
+                      <small>${axisDescriptions[ax.key]}</small>
+                    </div>
+                    <div>${Math.round(normalized01[ax.key] * 100)}%</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>All 12 Axes</h3>
+            <div class="axis-list">
+              ${axes.map(ax => {
+                const score = raw[ax.key];
+                const pct = Math.round(Math.abs(score) * 100);
+                const lean = score < 0 ? ax.left : ax.right;
+                const center = 50;
+                const width = Math.abs(score) * 50;
+                const left = score < 0 ? (center - width) : center;
+                return `
+                  <div class="axis-item">
+                    <div class="axis-top">
+                      <div class="name">${ax.left} ↔ ${ax.right}</div>
+                      <div class="lean">Leans ${lean} (${pct}%)</div>
+                    </div>
+                    <div class="axis-bar">
+                      <div class="axis-center"></div>
+                      <div class="axis-fill" style="left:${left}%;width:${width}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Top 10 Closest Philosophical Matches</h3>
+            <div class="match-list">
+              ${matches.map((m, i) => `
+                <div class="match">
+                  <div class="match-top">
+                    <div class="match-name">${i + 1}. ${m.name}</div>
+                    <div class="match-pct">${m.pct}% match</div>
+                  </div>
+                  <p>${m.description}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="bottom-nav">
+            <button class="btn btn-secondary" onclick="restart()">Restart</button>
+            <button class="btn btn-primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+          </div>
+
+          <div class="footer">made by Lizart 🇸🇰 Strgar 🇭🇺</div>
+        </div>
+      `;
+      setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
+    }
+
+    function answer(value) {
+      state.answers[state.index] = value;
+      state.index += 1;
+      render();
+    }
+
+    function goBack() {
+      if (state.index <= 0) return;
+      state.index -= 1;
+      state.answers[state.index] = null;
+      render();
+    }
+
+    function skipNeutral() {
+      answer(0);
+    }
+
+    function startTest() {
+      state.index = 0;
+      render();
+    }
+
+    function restart() {
+      state.answers = Array(questions.length).fill(null);
+      state.index = -1;
+      render();
+    }
+
+    function shuffleQuestions() {
+      for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+      }
+      restart();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (state.index < 0 || state.index >= questions.length) return;
+      if (["1","2","3","4","5"].includes(e.key)) {
+        const map = {"1":1,"2":0.5,"3":0,"4":-0.5,"5":-1};
+        answer(map[e.key]);
+      }
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        goBack();
+      }
+    });
+
+    state.index = -1;
+    render();
+    window.answer = answer;
+    window.goBack = goBack;
+    window.skipNeutral = skipNeutral;
+    window.startTest = startTest;
+    window.restart = restart;
+    window.shuffleQuestions = shuffleQuestions;
+  </script>
+</body>
+</html>

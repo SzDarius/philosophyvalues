@@ -588,7 +588,7 @@
 
     function renderIntro() {
       app.innerHTML = `
-        ${topBar("Standalone HTML")}
+        ${topBar("")}
         <div class="intro">
           <h1>Find the philosophical thinking most similar to your own.</h1>
           <p>
@@ -764,7 +764,7 @@
             <button class="btn btn-primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
           </div>
 
-          <div class="footer">made by Lizart 🇸🇰 Strgar 🇭🇺</div>
+          <div class="footer">made by Strgar 🇭🇺</div>
         </div>
       `;
       setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
